@@ -31,14 +31,14 @@
   script osx-rjava-install.log
  ```
  
- ### Xcode Command Line Tools
+### Xcode Command Line Tools
  We need Xcode Command Line Tools, by running this command we will invoke the downloader if not installed, otherwise it will report it is already installed.
  
  ```
   xcode-select --install
  ```
  
- ### Java 6
+### Java 6
  Install the legacy Java 6 runtime which is needed despite us not going to use Java 6.
  
  ```
@@ -48,7 +48,7 @@
  
  Now walk through the install to complete.
  
- ### Java  8
+### Java  8
  Install Java 8. Note: newer versions may be available.
  
  ```
@@ -82,7 +82,7 @@
   Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode) ```
  ```
 
- ### R for OS X
+### R for OS X
   Download and install the R package for OS X.
  
  ```
@@ -144,13 +144,13 @@
   R --quiet -e 'library("rJava"); .jinit(); .jcall("java/lang/System", "S", "getProperty", "java.runtime.version")'
  ```
  
- ### Finish
+### Finish
   Exit from the script logging.
  ```
  exit
  ```
  
- ## Using RStudio.app or R.app
+## Using RStudio.app or R.app
  A common error when trying to load rJava in RStudio is:
 
  ```
@@ -160,7 +160,7 @@
  ```
 
  There are three ways to get around this problem and use `rJava` with [RStudio](http://www.rstudio.com/) or R console (R.app) : 
- ### 1 - Launching from the command line
+### 1 - Launching from the command line
  You can launch it from the command line in Terminal.app like such:
  
  ```
@@ -174,7 +174,7 @@
  [https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X]
  (https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X)
  
- ### 2 - Make a symlink to libjvm.dylib 
+### 2 - Make a symlink to libjvm.dylib 
  This is an alternate solution to loading RStudio, but must be updated any time you upgrade Java
  
  +Based on this [Stack Overflow thread](http://stackoverflow.com/questions/30738974/rjava-load-error-in-rstudio-r-after-upgrading-to-osx-yosemite), one can use the following to work around the `libjvm.dylib` loading issues.
@@ -182,7 +182,7 @@
  ```
  sudo ln -s $(/usr/libexec/java_home)/jre/lib/server/libjvm.dylib /usr/local/lib
  ```
- ### 3 - Load the library in the script (which is the used approach in the CohortEx R script)
+### 3 - Load the library in the script (which is the used approach in the CohortEx R script)
  Just a bit of code in your R script:
  ```
  darwin=0;
