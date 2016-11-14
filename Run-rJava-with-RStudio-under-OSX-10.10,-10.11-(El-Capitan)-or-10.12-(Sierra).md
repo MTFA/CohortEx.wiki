@@ -185,15 +185,11 @@
 ### 3 - Load the library in the script (which is the used approach in the CohortEx R script)
  Just a bit of code in your R script:
  ```
- darwin=0;
- if (Sys.info()['sysname'] == 'Darwin') {
- javaHome <- system2('/usr/libexec/java_home',stdout = TRUE)
- darwin=1
- }
-...
- if (darwin == 1) {
- dyn.load(paste0(javaHome[1],'/jre/lib/server/libjvm.dylib'))
- }
+  if (Sys.info()['sysname'] == 'Darwin') {
+    libjvm <- paste0(system2('/usr/libexec/java_home',stdout = TRUE)[1],'/jre/lib/server/libjvm.dylib')
+    message (paste0('Load libjvm.dylib from: ',libjvm))
+    dyn.load(libjvm)
+  }
 
  library(rJava)
  ```
