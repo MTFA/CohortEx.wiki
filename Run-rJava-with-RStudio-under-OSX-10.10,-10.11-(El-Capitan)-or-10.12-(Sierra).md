@@ -1,7 +1,9 @@
 # Run rJava with RStudio under OSX 10.10, 10.11 (El Capitan) or 10.12 (Sierra)
-The R script uses rJava and RJDBC packages to load tables from database. In Mac OS X, to correctly load this packages requires the following steps borrowed from [https://github.com/snowflakedb/dplyr-snowflakedb/wiki/Configuring-R-rJava-RJDBC-on-Mac-OS-X](https://github.com/snowflakedb/dplyr-snowflakedb/wiki/Configuring-R-rJava-RJDBC-on-Mac-OS-X). Steps have been modified to reflect problems (and it's solutions) reported [here](http://stackoverflow.com/questions/30738974/rjava-load-error-in-rstudio-r-after-upgrading-to-osx-yosemite).  
+  The R script uses rJava and RJDBC packages to load tables from database. In Mac OS X, to correctly load this packages  
+  requires the following steps borrowed from [https://github.com/snowflakedb/dplyr-snowflakedb/wiki/Configuring-R-rJava-RJDBC-on-Mac-OS-X](https://github.com/snowflakedb/dplyr-snowflakedb/wiki/Configuring-R-rJava-RJDBC-on-Mac-OS-X).  
+  Steps have been modified to reflect problems (and it's solutions) reported [here](http://stackoverflow.com/questions/30738974/rjava-load-error-in-rstudio-r-after-upgrading-to-osx-yosemite).  
 
- ## Overview
+## Overview
  
  This is the list of software downloads needed in order to connect R via `RJDBC` to a database:
  
@@ -15,33 +17,33 @@ The R script uses rJava and RJDBC packages to load tables from database. In Mac 
  
  If you have any of this software already installed, you can skip that section.
  
- ## Open Terminal.app
+## Open Terminal.app
  
  We'll change to the Downloads directory as we'll have to download some packages from the internet.
  
  ```
- cd $HOME/Downloads
+  cd $HOME/Downloads
  ```
- 
+
  Just to make debugging easier if something does not go as planned, log all output.
  
  ```
- script osx-rjava-install.log
+  script osx-rjava-install.log
  ```
  
  ### Xcode Command Line Tools
  We need Xcode Command Line Tools, by running this command we will invoke the downloader if not installed, otherwise it will report it is already installed.
  
  ```
- xcode-select --install
+  xcode-select --install
  ```
  
  ### Java 6
  Install the legacy Java 6 runtime which is needed despite us not going to use Java 6.
  
  ```
- curl -#ROL https://support.apple.com/downloads/DL1572/en_US/javaforosx.dmg
- open javaforosx.dmg
+  curl -#ROL https://support.apple.com/downloads/DL1572/en_US/javaforosx.dmg
+  open javaforosx.dmg
  ```
  
  Now walk through the install to complete.
@@ -50,8 +52,8 @@ The R script uses rJava and RJDBC packages to load tables from database. In Mac 
  Install Java 8. Note: newer versions may be available.
  
  ```
- curl -#ROL -b "oraclelicense=a"  http://download.oracle.com/otn-pub/java/jdk/8u111-b14/jdk-8u111-macosx-x64.dmg  
- open jdk-8u111-macosx-x64.dmg
+  curl -#ROL -b "oraclelicense=a"  http://download.oracle.com/otn-pub/java/jdk/8u111-b14/jdk-8u111-macosx-x64.dmg  
+  open jdk-8u111-macosx-x64.dmg
  ```
  
  Now walk through the install to complete.
@@ -59,33 +61,33 @@ The R script uses rJava and RJDBC packages to load tables from database. In Mac 
  We'll run these two commands to output Java installations and what the current command defaults to.  They are informative only.
  
  ```
- /usr/libexec/java_home -V
- java -version
+  /usr/libexec/java_home -V
+  java -version
  ```
  
  You should see something like this:
  
  ```
- bash-3.2$ /usr/libexec/java_home -V
- Matching Java Virtual Machines (5):
+  bash-3.2$ /usr/libexec/java_home -V
+  Matching Java Virtual Machines (5):
     1.8.0_111, x86_64:	"Java SE 8"	/Library/Java/JavaVirtualMachines/jdk1.8.0_111.jdk/Contents/Home
     1.8.0_25, x86_64:	"Java SE 8"	/Library/Java/JavaVirtualMachines/jdk1.8.0_25.jdk/Contents/Home
     1.6.0_65-b14-468, x86_64:	"Java SE 6"	/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home
     1.6.0_65-b14-468, i386:	"Java SE 6"	/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home
-
-/Library/Java/JavaVirtualMachines/jdk1.8.0_111.jdk/Contents/Home 
- bash-3.2$ java -version
- java version "1.8.0_111"
- Java(TM) SE Runtime Environment (build 1.8.0_111-b14)
- Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode) ```
-  ```
+  
+  /Library/Java/JavaVirtualMachines/jdk1.8.0_111.jdk/Contents/Home 
+  bash-3.2$ java -version
+  java version "1.8.0_111"
+  Java(TM) SE Runtime Environment (build 1.8.0_111-b14)
+  Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode) ```
+ ```
 
  ### R for OS X
- Download and install the R package for OS X.
+  Download and install the R package for OS X.
  
  ```
- curl -#ROL https://cran.rstudio.com/bin/macosx/R-3.3.2.pkg
- open R-3.3.2.pkg
+  curl -#ROL https://cran.rstudio.com/bin/macosx/R-3.3.2.pkg
+  open R-3.3.2.pkg
  ```
  
  Now walk through the install to complete.
@@ -123,9 +125,12 @@ The R script uses rJava and RJDBC packages to load tables from database. In Mac 
   Done.
  ```
  
- Now install `rJava` from source and compile it against the Java 8 JDK. The 'unset JAVA_HOME' takes care of:  
+ Now install `rJava` from source and compile it against the Java 8 JDK. 
+ The 'unset JAVA_HOME' takes care of:  
+ ```
  'checking JNI data types... configure: error: One or more JNI types differ from the corresponding native type.'  
  error.
+ ```
  
  ```
   unset JAVA_HOME
@@ -144,12 +149,6 @@ The R script uses rJava and RJDBC packages to load tables from database. In Mac 
  ```
  exit
  ```
- 
- ## Getting the Database JDBC jar file
- 
- Login to your Database server account via the web portal and download the JDBC jar from the Help page.  
- Save this file to your Downloads folder ($HOME/Downloads)
- 
  
  ## Using RStudio.app or R.app
  A common error when trying to load rJava in RStudio is:
