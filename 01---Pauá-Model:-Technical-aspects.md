@@ -1,4 +1,4 @@
-The Pauá model is represented as an external schema, that means, a set of queries made over a logical schema and implies that the underlying database supports the relational model. In theory, it is possible to make a representation of the model in pure relational algebra.  
+The Pauá model is represented as an external schema, that means, a set of queries made over a logical schema and implies that the underlying database supports the relational model. It is possible, ut not practical, to make a representation of the model in pure relational algebra.  
 By this first version, it has been implemented over an Oracle database, but we have previsions to expand the model to other databases.  
 The external schema is represented by the references to ESxxxx materialized views. These views are the result of mapping the logical schema and not included here because are different for each Electronic Health Record system.  
 Which is described here are the ES views and it's fields using a [JSON schema](http://json-schema.org/) that can be browsed with the help of [Docson](https://github.com/lbovet/docson).  
