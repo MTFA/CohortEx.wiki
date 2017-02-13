@@ -9,5 +9,10 @@ The CI Server peaks the scripts from the repository and runs over the EHR databa
 
 Even more, as collaboration evolves, changes can be pushed to the original repository to enhance studies. We have limited resources (time and man power) to put everything on place right now, but we are committed to do so and really understand that this way we are paving our road to a better understanding of large solutions as OMOP model which is indeed the right way to go.
 
+### How to run:
+You need to setup a server with an account and an schema with access to the EHR's database and enough permissions to create tables, views and materialized views. Server may be any PC (any OS) setup to run:  
+ - RStudio
+ - JenkinsCI
+ 
 This is not ready yet. So be patient and come back to check for updates.  
 By now, you can check the tools for edit parameters for the model, the CohortEx Editor.
