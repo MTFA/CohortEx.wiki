@@ -6,7 +6,7 @@ Here we describe how to configure and use the CohortEx Editor.
 
 ####  Configuring CohortEx Editor
 To use CohortEx, it is necessary to fork the original repository, or a repository derived from the original.  
-to be able to do that, you need to have an account in GitHub.
+To be able to do that, you need to have an account in GitHub.  
 GitHub made forking is a very simple process, just click on the ![fork](https://github.com/MTFA/CohortEx/blob/master/docs/css/images/fork_small.png) button and follow instructions.  
 
 After forking, you will have your own copy of CohortEx, which you use to prepare your studies modifying parameters and editing the R script.  
