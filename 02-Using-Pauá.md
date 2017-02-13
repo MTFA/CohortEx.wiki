@@ -1,7 +1,7 @@
 # How to use Pauá
 The idea behind sitting the model in GitHub is to be able to run the different studies with a server inside an institution that pulls the scripts to run from the repository and runs over the database.
 
-A user friendly serverless tool that runs on a browser as an html page (docs folder of the same Github repository) and edits a json version of the parameters that define the selected cohort that are converted to insert statements and stored on the repository, as a new version of the parameters table. 
+A user friendly serverless tool runs on a browser as an html page (docs folder of the same Github repository) and edits a json version of the parameters that define the selected cohort which are converted to insert statements and stored on the repository, as a new version of the parameters table. 
 
 Shiny will be a nice addition to make the same edition of parameters for the R scripts. Both scripts  (SQL and R) are intended to be run by a simple Continuous Integration (CI) Server (like Jenkins) behind the institution, triggered by a request of a researcher, that forked the original repository and stated on it his study parameters, sending the repository address and version number. 
 
