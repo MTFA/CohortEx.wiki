@@ -29,14 +29,4 @@ This is a R markdown script that runs after sql script and realizes the statisti
 ##### CohortExAnalysis.html
 The results of a cohort selection and analysis of DCV patients as described in the paper.
 ##### pauaModel.png
-A diagram of relationships between views and materialized views that conform the Pauá model to better understand the queries.
-### How to run:
-You need to setup a server with an account and an schema with access to the EHR's database and enough permissions to create tables, views and materialized views. Server may be any PC (any OS) setup to run:  
- - RStudio
- - JenkinsCI
- 
-### How to edit prameters:
-Parameters that define the study are stored as insert sql commands in a group of tables. That's not user friendly, so a kindly tool is in development to help a researcher to easly define study parameters.
-This tool is a serverless web application hosted in GitHub gs-pages branch of this repository.
-
-You can access it at [<your_login_name>.github.io/CohortEx](http://mtfa.github.io/CohortEx) .
+A diagram of relationships between views and materialized views that conform the Pauá model to better understand the 
